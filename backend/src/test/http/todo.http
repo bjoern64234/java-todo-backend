@@ -1,0 +1,32 @@
+### Get all todos
+GET {{localhost}}:{{port}}/api/todo
+
+### Save a todo
+POST {{localhost}}:{{port}}/api/todo
+Content-Type: application/json
+
+{
+  "description": "My Todo",
+  "status": "OPEN"
+}
+
+> {%
+  var res = response.body
+  client.global.set("id", res.id)
+%}
+
+### Get todo by id
+GET {{localhost}}:{{port}}/api/todo/{{id}}
+
+### Update todo
+PUT {{localhost}}:{{port}}/api/todo/{{id}}/update
+Content-Type: application/json
+
+{
+  "id": "{{id}}",
+  "description": "My Todo Updated",
+  "status": "IN_PROGRESS"
+}
+
+### Delete todo
+DELETE {{localhost}}:{{port}}/api/todo/{{id}}

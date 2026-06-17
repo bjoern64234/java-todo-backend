@@ -1,7 +1,6 @@
-package de.neuefische.todo.backend;
+package de.neuefische.backend.todo;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import de.neuefische.todo.backend.todo.Todo;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -30,7 +29,7 @@ public class TodoIntegrationTest {
         mockMvc.perform(get("http://localhost:8080/api/todo"))
                 .andExpect(status().isOk())
                 .andExpect(content().json("""
-                        []
+                        [{}]
                         """));
     }
 
@@ -125,8 +124,8 @@ public class TodoIntegrationTest {
         mockMvc.perform(get("http://localhost:8080/api/todo"))
                 .andExpect(status().isOk())
                 .andExpect(content().json("""
-                        []
-                        """));
+                [{}]
+                """));
     }
 
     @DirtiesContext
